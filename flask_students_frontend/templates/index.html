@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-4">
+    <div>
+        <h1 class="text-2xl font-semibold text-slate-800">Estudiantes</h1>
+        <p class="text-sm text-slate-500">Listado obtenido desde la API REST en <code class="text-xs bg-slate-200 px-1 rounded">/api/students</code></p>
+    </div>
+    <a href="{{ url_for('frontend.create_student') }}"
+       class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-md text-white bg-emerald-500 hover:bg-emerald-600 shadow-sm">
+        + Nuevo
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    {% if students %}
+    <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <tr>
+                <th class="px-4 py-2 text-left">ID</th>
+                <th class="px-4 py-2 text-left">Nombre</th>
+                <th class="px-4 py-2 text-left">Correo</th>
+                <th class="px-4 py-2 text-left">Edad</th>
+                <th class="px-4 py-2 text-left">Carrera</th>
+                <th class="px-4 py-2 text-right">Acciones</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for s in students %}
+            <tr class="hover:bg-slate-50">
+                <td class="px-4 py-2 text-slate-500">{{ s.id }}</td>
+                <td class="px-4 py-2 font-medium text-slate-800">{{ s.nombre }}</td>
+                <td class="px-4 py-2 text-slate-600">{{ s.correo }}</td>
+                <td class="px-4 py-2 text-slate-600">{{ s.edad }}</td>
+                <td class="px-4 py-2 text-slate-600">{{ s.carrera }}</td>
+                <td class="px-4 py-2 text-right space-x-1">
+                    <a href="{{ url_for('frontend.edit_student', student_id=s.id) }}"
+                       class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md border border-slate-300 text-slate-700 hover:bg-slate-100">
+                        Editar
+                    </a>
+
+                    <form action="{{ url_for('frontend.delete_student', student_id=s.id) }}"
+                          method="POST" class="inline">
+                        <button
+                            class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md border border-red-300 text-red-700 hover:bg-red-50"
+                            onclick="return confirm('¿Eliminar estudiante {{ s.nombre }}?');">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="p-6 text-center text-slate-500">
+        No hay estudiantes registrados todavía.
+        <a href="{{ url_for('frontend.create_student') }}" class="text-emerald-600 hover:underline ml-1">
+            Crea el primero.
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

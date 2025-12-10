@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estudiantes - Frontend</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Si quieres mantener algún CSS propio -->
+    {# <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> #}
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+<nav class="bg-slate-800 text-slate-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="font-semibold tracking-tight">Gestión de Estudiantes</span>
+            <span class="text-xs bg-slate-600 px-2 py-0.5 rounded-full uppercase">Demo</span>
+        </div>
+        <div class="space-x-3">
+            <a href="{{ url_for('frontend.index') }}"
+               class="text-sm px-3 py-1.5 rounded-md hover:bg-slate-700 transition">
+                Lista
+            </a>
+            <a href="{{ url_for('frontend.create_student') }}"
+               class="text-sm px-3 py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white transition">
+                + Crear Estudiante
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-5xl mx-auto px-4 py-8">
+    {# Mensajes flash #}
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        <div class="mb-4 space-y-2">
+          {% for category, message in messages %}
+            {% set color = 'bg-red-100 text-red-800 border-red-200' if category == 'error' else 'bg-emerald-100 text-emerald-800 border-emerald-200' %}
+            <div class="border {{ color }} rounded-md px-3 py-2 text-sm">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="mt-6 pb-6 text-center text-xs text-slate-400">
+    Flask + TailwindCSS · Demo CRUD Estudiantes
+</footer>
+
+</body>
+</html>
